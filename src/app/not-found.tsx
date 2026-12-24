@@ -12,9 +12,9 @@ export default function NotFound() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-stone-50 dark:bg-stone-950 px-4 py-16">
-      <div className="max-w-md w-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl p-6 sm:p-8 text-center shadow-xl">
+      <div className="max-w-md w-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl p-6 sm:p-8 text-center shadow-xl animate-fade-in">
         <div className="w-14 h-14 rounded-2xl bg-heritage-100 dark:bg-heritage-950 text-heritage-700 dark:text-heritage-400 flex items-center justify-center mx-auto mb-4">
-          <Compass className="w-7 h-7" />
+          <Compass className="w-7 h-7" aria-hidden="true" />
         </div>
 
         <span className="text-xs font-bold uppercase tracking-widest text-heritage-700 dark:text-heritage-400">
@@ -31,9 +31,9 @@ export default function NotFound() {
         <div className="space-y-3">
           <Link
             href="/"
-            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-heritage-700 hover:bg-heritage-800 text-white font-semibold text-sm transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-heritage-600 min-h-[44px]"
+            className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-heritage-700 hover:bg-heritage-800 active:scale-[0.98] text-white font-semibold text-sm transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-heritage-600 min-h-[44px]"
           >
-            <Home className="w-4 h-4" />
+            <Home className="w-4 h-4" aria-hidden="true" />
             <span>Return to Homepage</span>
           </Link>
 
@@ -42,6 +42,13 @@ export default function NotFound() {
             className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-slate-700 dark:text-stone-200 text-sm font-medium transition-colors min-h-[44px]"
           >
             <span>View Available Rooms & Tariffs</span>
+          </Link>
+
+          <Link
+            href="/#location"
+            className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-slate-700 dark:text-stone-200 text-sm font-medium transition-colors min-h-[44px]"
+          >
+            <span>Location & Directions</span>
           </Link>
         </div>
 
@@ -53,7 +60,7 @@ export default function NotFound() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 hover:underline"
           >
-            <MessageCircle className="w-4 h-4" />
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
             <span>WhatsApp Us</span>
           </a>
           <span className="text-stone-300 dark:text-stone-700">&bull;</span>
@@ -61,7 +68,7 @@ export default function NotFound() {
             href={telUrl}
             className="inline-flex items-center gap-1.5 text-heritage-700 dark:text-heritage-400 hover:underline"
           >
-            <Phone className="w-4 h-4" />
+            <Phone className="w-4 h-4" aria-hidden="true" />
             <span>{siteConfig.contact.phone}</span>
           </a>
         </div>
