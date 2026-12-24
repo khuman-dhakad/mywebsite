@@ -40,10 +40,16 @@ export function ThemeToggle() {
     <button
       onClick={toggleTheme}
       type="button"
-      className="inline-flex items-center justify-center w-11 h-11 rounded-full text-slate-700 dark:text-stone-300 hover:bg-slate-100 dark:hover:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-heritage-600 transition-colors"
+      aria-pressed={isDark}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className="group inline-flex items-center justify-center w-11 h-11 rounded-full text-slate-700 dark:text-stone-300 hover:bg-slate-100 dark:hover:bg-stone-800 active:scale-95 focus:outline-none focus:ring-2 focus:ring-heritage-600 transition-all duration-200"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-slate-700" />}
+      {isDark ? (
+        <Sun className="w-5 h-5 text-amber-400 transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" />
+      ) : (
+        <Moon className="w-5 h-5 text-slate-700 transition-transform duration-300 group-hover:-rotate-12" aria-hidden="true" />
+      )}
     </button>
   );
 }
