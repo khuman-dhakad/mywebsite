@@ -232,4 +232,20 @@ test.describe("Visitor Experience & Mobile Flow", () => {
     await dialog.getByRole("button", { name: "Close booking inquiry dialog" }).click();
     await expect(dialog).not.toBeVisible();
   });
+
+  test("should include all main section links in footer navigation", async ({ page }) => {
+    const footerNav = page.locator("footer nav[aria-label='Footer navigation']");
+    await expect(footerNav.locator("a[href='#attractions']")).toBeVisible();
+    await expect(footerNav.locator("a[href='#reviews']")).toBeVisible();
+    await expect(footerNav.locator("a[href='#location']")).toBeVisible();
+  });
+
+  test("should toggle dark mode and update aria-pressed on theme button", async ({ page }) => {
+    const themeBtn = page.locator("header button[aria-label*='mode']").first();
+    await expect(themeBtn).toBeVisible();
+    const initialPressed = await themeBtn.getAttribute("aria-pressed");
+    await themeBtn.click();
+    const nextPressed = await themeBtn.getAttribute("aria-pressed");
+    expect(nextPressed).not.toBe(initialPressed);
+  });
 });
