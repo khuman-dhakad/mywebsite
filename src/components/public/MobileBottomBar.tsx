@@ -37,10 +37,10 @@ export function MobileBottomBar({
         {/* Call Button */}
         <a
           href={telUrl}
-          className="flex flex-col items-center justify-center h-[56px] min-h-[56px] px-1 rounded-xl bg-slate-100 dark:bg-stone-800 text-slate-800 dark:text-stone-200 hover:bg-slate-200 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-heritage-600"
+          className="flex flex-col items-center justify-center h-[56px] min-h-[56px] px-1 rounded-xl bg-slate-100 dark:bg-stone-800 text-slate-800 dark:text-stone-200 hover:bg-slate-200 dark:hover:bg-stone-700 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-heritage-600"
           aria-label={`Call hotel at ${phone}`}
         >
-          <Phone className="w-5 h-5 text-heritage-700 dark:text-heritage-400" />
+          <Phone className="w-5 h-5 text-heritage-700 dark:text-heritage-400 shrink-0" aria-hidden="true" />
           <span className="text-xs font-bold mt-1">Call</span>
         </a>
 
@@ -52,7 +52,7 @@ export function MobileBottomBar({
           className="flex flex-col items-center justify-center h-[56px] min-h-[56px] px-1 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 active:scale-95 shadow-md shadow-emerald-600/20 transition-all focus:outline-none focus:ring-2 focus:ring-emerald-400"
           aria-label="Message on WhatsApp"
         >
-          <MessageCircle className="w-5 h-5 fill-current" />
+          <MessageCircle className="w-5 h-5 fill-current shrink-0" aria-hidden="true" />
           <span className="text-xs font-bold mt-1">WhatsApp</span>
         </a>
 
@@ -61,10 +61,10 @@ export function MobileBottomBar({
           href={mapUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex flex-col items-center justify-center h-[56px] min-h-[56px] px-1 rounded-xl bg-slate-100 dark:bg-stone-800 text-slate-800 dark:text-stone-200 hover:bg-slate-200 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-heritage-600"
+          className="flex flex-col items-center justify-center h-[56px] min-h-[56px] px-1 rounded-xl bg-slate-100 dark:bg-stone-800 text-slate-800 dark:text-stone-200 hover:bg-slate-200 dark:hover:bg-stone-700 active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-heritage-600"
           aria-label="Get Google Maps directions"
         >
-          <Navigation className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+          <Navigation className="w-5 h-5 text-blue-600 dark:text-blue-400 shrink-0" aria-hidden="true" />
           <span className="text-xs font-bold mt-1">Directions</span>
         </a>
       </div>
