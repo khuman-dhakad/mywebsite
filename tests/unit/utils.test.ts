@@ -123,6 +123,7 @@ describe("Utility Functions & URL Builders", () => {
     it("should format multiple nights correctly", () => {
       expect(formatStayDuration(2)).toBe("2 nights");
       expect(formatStayDuration(5)).toBe("5 nights");
+      expect(formatStayDuration(-3)).toBe("1 night");
     });
   });
 
@@ -132,6 +133,9 @@ describe("Utility Functions & URL Builders", () => {
       expect(formatted).toContain("25");
       expect(formatted).toContain("Nov");
       expect(formatted).toContain("2026");
+
+      const decFormatted = formatDisplayDate("2026-12-01");
+      expect(decFormatted).toContain("Dec");
     });
 
     it("should handle empty or invalid date gracefully", () => {

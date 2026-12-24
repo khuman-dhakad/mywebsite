@@ -30,7 +30,7 @@ export function Footer({ profile }: FooterProps) {
           </div>
 
           {/* Quick Links */}
-          <div>
+          <nav aria-label="Footer navigation">
             <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 mb-4">
               Explore
             </h4>
@@ -56,6 +56,16 @@ export function Footer({ profile }: FooterProps) {
                 </a>
               </li>
               <li>
+                <a href="#attractions" className="hover:text-white transition-colors focus:outline-none focus:underline">
+                  Nearby Landmarks
+                </a>
+              </li>
+              <li>
+                <a href="#reviews" className="hover:text-white transition-colors focus:outline-none focus:underline">
+                  Guest Reviews
+                </a>
+              </li>
+              <li>
                 <a href="#location" className="hover:text-white transition-colors focus:outline-none focus:underline">
                   Map & Directions
                 </a>
@@ -66,7 +76,7 @@ export function Footer({ profile }: FooterProps) {
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Contact Details */}
           <div>

@@ -21,9 +21,11 @@ export function FloatingWhatsApp({ whatsappNumber, hotelName, prefillMessage }: 
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat with ${hotelName} on WhatsApp`}
-        className="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-xl hover:shadow-2xl transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-emerald-400 min-h-[48px] min-w-[48px]"
+        className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 hover:-translate-y-0.5 active:scale-95 text-white shadow-xl hover:shadow-2xl transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-emerald-400 min-h-[48px] min-w-[48px]"
       >
-        <MessageCircle className="w-6 h-6 fill-current animate-pulse group-hover:scale-110 transition-transform" />
+        <span className="relative flex items-center justify-center">
+          <MessageCircle className="w-6 h-6 fill-current motion-safe:animate-pulse group-hover:scale-110 transition-transform" aria-hidden="true" />
+        </span>
         <span className="hidden sm:inline font-semibold text-sm tracking-wide">
           Chat on WhatsApp
         </span>
