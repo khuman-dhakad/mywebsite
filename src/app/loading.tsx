@@ -1,6 +1,11 @@
 export default function Loading() {
   return (
-    <div className="min-h-screen bg-stone-50 dark:bg-stone-950 flex flex-col animate-pulse">
+    <div
+      role="status"
+      aria-label="Loading page content"
+      className="min-h-screen bg-stone-50 dark:bg-stone-950 flex flex-col motion-safe:animate-pulse"
+    >
+      <span className="sr-only">Loading page content...</span>
       {/* Header skeleton */}
       <header className="h-[60px] md:h-[72px] border-b border-stone-200 dark:border-stone-800 bg-white/60 dark:bg-stone-900/60 px-4 sm:px-8 flex items-center justify-between">
         <div className="flex items-center gap-3">

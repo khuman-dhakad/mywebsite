@@ -248,4 +248,13 @@ test.describe("Visitor Experience & Mobile Flow", () => {
     const nextPressed = await themeBtn.getAttribute("aria-pressed");
     expect(nextPressed).not.toBe(initialPressed);
   });
+
+  test("should serve valid PWA manifest.webmanifest", async ({ request }) => {
+    const res = await request.get("/manifest.webmanifest");
+    expect(res.status()).toBe(200);
+    const manifest = await res.json();
+    expect(manifest.start_url).toBe("/");
+    expect(manifest.display).toBe("standalone");
+    expect(manifest.lang).toBe("en-IN");
+  });
 });

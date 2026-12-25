@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Camera, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Photo } from "@/types/database";
 import { SHIMMER_BLUR_DATA_URL } from "@/lib/utils";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface GalleryProps {
   photos: Photo[];
@@ -108,19 +109,21 @@ export function Gallery({ photos, hotelName }: GalleryProps) {
   return (
     <section id="gallery" className="scroll-mt-[68px] md:scroll-mt-0 py-12 sm:py-20 bg-white dark:bg-stone-900 border-b border-stone-200 dark:border-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-heritage-100 dark:bg-heritage-950 text-heritage-800 dark:text-heritage-300 text-xs font-bold uppercase tracking-wider mb-3">
-            <Camera className="w-3.5 h-3.5 text-heritage-600" />
-            <span>Visual Tour</span>
+        <Reveal variant="fade-up">
+          <div className="text-center max-w-3xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-heritage-100 dark:bg-heritage-950 text-heritage-800 dark:text-heritage-300 text-xs font-bold uppercase tracking-wider mb-3">
+              <Camera className="w-3.5 h-3.5 text-heritage-600" aria-hidden="true" />
+              <span>Visual Tour</span>
+            </div>
+            <h2 className="font-serif text-[26px] sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-stone-100 tracking-tight mb-3">
+              Photo Gallery
+            </h2>
+            <div className="w-16 h-1 bg-heritage-600 mx-auto rounded-full mb-4" />
+            <p className="text-slate-600 dark:text-stone-300 text-base">
+              Take a look inside our rooms, courtyards, rooftop terrace, and surrounding heritage sights.
+            </p>
           </div>
-          <h2 className="font-serif text-[26px] sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-stone-100 tracking-tight mb-3">
-            Photo Gallery
-          </h2>
-          <div className="w-16 h-1 bg-heritage-600 mx-auto rounded-full mb-4" />
-          <p className="text-slate-600 dark:text-stone-300 text-base">
-            Take a look inside our rooms, courtyards, rooftop terrace, and surrounding heritage sights.
-          </p>
-        </div>
+        </Reveal>
 
         {/* Category Filters */}
         {categories.length > 2 && (
