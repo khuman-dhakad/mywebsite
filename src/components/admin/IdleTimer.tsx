@@ -14,23 +14,38 @@ export function IdleTimer() {
   const [secondsRemaining, setSecondsRemaining] = useState(60);
 
   useEffect(() => {
-    let idleTimer: NodeJS.Timeout;
-    let warningTimer: NodeJS.Timeout;
-    let countdownInterval: NodeJS.Timeout;
+    let idleTimer: ReturnType<typeof setTimeout>;
+    let warningTimer: ReturnType<typeof setTimeout>;
+    let countdownInterval: ReturnType<typeof setInterval>;
+    let lastResetAt = 0;
+    let warningActive = false;
 
     const logoutUser = async () => {
-      const supabase = createClient();
-      await supabase.auth.signOut();
-      router.push("/admin/login?reason=idle_timeout");
+      try {
+        const supabase = createClient();
+        await supabase.auth.signOut();
+      } catch (err) {
+        console.error("Idle sign-out failed:", err);
+      } finally {
+        router.push("/admin/login?reason=idle_timeout");
+      }
     };
 
     const resetTimers = () => {
+      const now = Date.now();
+      // Throttle frequent events like mousemove/scroll while the warning banner is hidden
+      if (!warningActive && now - lastResetAt < 1000) {
+        return;
+      }
+      lastResetAt = now;
+      warningActive = false;
       setShowWarning(false);
       clearTimeout(idleTimer);
       clearTimeout(warningTimer);
       clearInterval(countdownInterval);
 
       warningTimer = setTimeout(() => {
+        warningActive = true;
         setShowWarning(true);
         setSecondsRemaining(60);
         countdownInterval = setInterval(() => {
