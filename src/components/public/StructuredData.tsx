@@ -11,7 +11,11 @@ interface StructuredDataProps {
  * to the requirement: "Never use dangerouslySetInnerHTML"
  */
 function safeJsonLd(obj: unknown): string {
-  return JSON.stringify(obj).replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
+  return JSON.stringify(obj)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
 }
 
 export function StructuredData({ profile, faqs, siteUrl }: StructuredDataProps) {
@@ -24,6 +28,7 @@ export function StructuredData({ profile, faqs, siteUrl }: StructuredDataProps) 
     description: profile.seo_description || profile.about_text?.substring(0, 200),
     url: siteUrl,
     telephone: profile.phone,
+    email: profile.email || undefined,
     image: [profile.hero_image_url].filter(Boolean),
     priceRange: "₹₹",
     currenciesAccepted: "INR",
