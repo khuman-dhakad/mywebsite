@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { Phone, MessageCircle, Mail, MapPin, Clock, Copy, Check, ShieldCheck, Sparkles, Contact2, Navigation } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Phone, MessageCircle, Mail, MapPin, Clock, Copy, Check, Contact2, Navigation } from "lucide-react";
 import { HotelProfile } from "@/types/database";
 import { buildWhatsAppUrl, buildTelUrl } from "@/lib/utils";
 import { downloadVCard } from "@/lib/vcard";
+import { Reveal } from "@/components/ui/Reveal";
 
 interface ContactProps {
   profile: HotelProfile;
@@ -12,6 +13,15 @@ interface ContactProps {
 
 export function Contact({ profile }: ContactProps) {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   const whatsappUrl = buildWhatsAppUrl(
     profile.whatsapp_number,
@@ -19,41 +29,67 @@ export function Contact({ profile }: ContactProps) {
   );
   const telUrl = buildTelUrl(profile.phone);
 
+  const showCopiedFeedback = () => {
+    setCopied(true);
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2500);
+  };
+
   const handleCopyAddress = async () => {
     try {
       await navigator.clipboard.writeText(profile.address);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
+      showCopiedFeedback();
     } catch {
-      // Fallback
-      setCopied(false);
+      // Fallback for non-HTTPS origins or older browsers
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = profile.address;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(textarea);
+        if (ok) {
+          showCopiedFeedback();
+        } else {
+          setCopied(false);
+        }
+      } catch {
+        setCopied(false);
+      }
     }
   };
 
   return (
     <section id="contact" className="scroll-mt-[68px] md:scroll-mt-0 py-12 sm:py-20 bg-stone-50 dark:bg-stone-950 border-b border-stone-200 dark:border-stone-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-heritage-700 dark:text-heritage-400">
-            Get in Touch
-          </span>
-          <h2 className="font-serif text-[26px] sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-stone-100 tracking-tight mt-2 mb-3">
-            Contact Information & Inquiries
-          </h2>
-          <div className="w-16 h-1 bg-heritage-600 mx-auto rounded-full mb-4" />
-          <p className="text-slate-600 dark:text-stone-300 text-base">
-            Reach out directly for instant booking confirmations, special group discounts, or route queries.
-          </p>
-
-          {/* Live Reception Indicator */}
-          <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        <Reveal variant="fade-up">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <span className="text-xs font-bold uppercase tracking-widest text-heritage-700 dark:text-heritage-400">
+              Get in Touch
             </span>
-            <span>Front Desk Active &bull; Typical WhatsApp response in under 5 minutes</span>
+            <h2 className="font-serif text-[26px] sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-stone-100 tracking-tight mt-2 mb-3">
+              Contact Information & Inquiries
+            </h2>
+            <div className="w-16 h-1 bg-heritage-600 mx-auto rounded-full mb-4" />
+            <p className="text-slate-600 dark:text-stone-300 text-base">
+              Reach out directly for instant booking confirmations, special group discounts, or route queries.
+            </p>
+
+            {/* Live Reception Indicator */}
+            <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs font-semibold">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>Front Desk Active &bull; Typical WhatsApp response in under 5 minutes</span>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {/* Phone Call Card */}
@@ -138,8 +174,13 @@ export function Contact({ profile }: ContactProps) {
 
             {profile.email && (
               <div className="mt-6 pt-4 border-t border-stone-200/60 dark:border-stone-800 flex items-center gap-2 text-xs text-slate-600 dark:text-stone-400">
-                <Mail className="w-4 h-4 text-heritage-600 shrink-0" />
-                <span className="truncate">{profile.email}</span>
+                <Mail className="w-4 h-4 text-heritage-600 shrink-0" aria-hidden="true" />
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="truncate hover:text-heritage-700 dark:hover:text-heritage-400 hover:underline focus:outline-none focus:underline"
+                >
+                  {profile.email}
+                </a>
               </div>
             )}
           </div>
@@ -216,6 +257,7 @@ export function Contact({ profile }: ContactProps) {
             <button
               type="button"
               onClick={handleCopyAddress}
+              aria-live="polite"
               className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 hover:bg-stone-50 dark:hover:bg-stone-800 text-xs font-semibold text-slate-800 dark:text-stone-200 transition-colors min-h-[40px]"
             >
               {copied ? (

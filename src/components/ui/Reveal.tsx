@@ -21,14 +21,19 @@ export function Reveal({
 }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
     // If the browser does not support IntersectionObserver or user prefers reduced motion
-    if (
-      typeof window === "undefined" ||
-      !("IntersectionObserver" in window) ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      if (prefersReduced) {
+        setReducedMotion(true);
+      }
       setIsVisible(true);
       return;
     }
@@ -56,9 +61,7 @@ export function Reveal({
     }
 
     return () => {
-      if (currentEl) {
-        observer.unobserve(currentEl);
-      }
+      observer.disconnect();
     };
   }, []);
 
@@ -97,7 +100,9 @@ export function Reveal({
       ref={ref}
       style={{
         ...getTransformStyle(),
-        transition: `opacity ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms, transform ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`,
+        transition: reducedMotion
+          ? "none"
+          : `opacity ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms, transform ${durationMs}ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`,
         willChange: isVisible ? "auto" : "opacity, transform",
       }}
       className={className}

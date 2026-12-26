@@ -28,7 +28,7 @@ describe("vCard Generation Utility", () => {
     expect(vcard).toContain("TEL;TYPE=WORK,VOICE:+919829012345");
     expect(vcard).toContain("TEL;TYPE=CELL,VOICE:+919829012345");
     expect(vcard).toContain("EMAIL;TYPE=INTERNET:stay@shantinivasheritage.com");
-    expect(vcard).toContain("ADR;TYPE=WORK:;;42, Heritage Havelis Lane, Near Hawa Mahal;Jaipur;Rajasthan;302002;India");
+    expect(vcard).toContain("ADR;TYPE=WORK:;;42\\, Heritage Havelis Lane\\, Near Hawa Mahal;Jaipur;Rajasthan;302002;India");
     expect(vcard).toContain("END:VCARD");
   });
 
@@ -39,5 +39,22 @@ describe("vCard Generation Utility", () => {
     expect(vcard).toContain("BEGIN:VCARD");
     expect(vcard).not.toContain("EMAIL;TYPE=INTERNET");
     expect(vcard).toContain("END:VCARD");
+  });
+
+  it("should escape semicolons, backslashes, and strip injected newlines", () => {
+    const trickyProfile: HotelProfile = {
+      ...mockProfile,
+      name: "Royal\\Heritage; Inn\r\nORG:Evil",
+      address: "Plot 1; Wing A\nNear Fort",
+      email: "stay@example.com\r\nTEL:0000",
+    };
+    const vcard = generateVCard(trickyProfile);
+    const lines = vcard.split("\r\n");
+
+    expect(lines.filter((l) => l.startsWith("ORG:")).length).toBe(1);
+    expect(lines.filter((l) => l.startsWith("TEL:")).length).toBe(0);
+    expect(vcard).toContain("FN:Royal\\\\Heritage\\; Inn ORG:Evil");
+    expect(vcard).toContain("ADR;TYPE=WORK:;;Plot 1\\; Wing A Near Fort;Jaipur;Rajasthan;302002;India");
+    expect(vcard).toContain("EMAIL;TYPE=INTERNET:stay@example.comTEL:0000");
   });
 });

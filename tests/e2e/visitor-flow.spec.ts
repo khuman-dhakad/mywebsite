@@ -257,4 +257,16 @@ test.describe("Visitor Experience & Mobile Flow", () => {
     expect(manifest.display).toBe("standalone");
     expect(manifest.lang).toBe("en-IN");
   });
+
+  test("should render clickable mailto contact link and include email in Hotel JSON-LD when present", async ({ page }) => {
+    const mailLink = page.locator("#contact a[href^='mailto:']");
+    const mailCount = await mailLink.count();
+    if (mailCount > 0) {
+      await expect(mailLink.first()).toBeVisible();
+      const href = await mailLink.first().getAttribute("href");
+      const jsonLdScripts = await page.locator("script[type='application/ld+json']").allTextContents();
+      const hotelJson = jsonLdScripts.map((raw) => JSON.parse(raw)).find((obj) => obj["@type"] === "Hotel");
+      expect(hotelJson?.email).toBe(href?.replace("mailto:", ""));
+    }
+  });
 });
